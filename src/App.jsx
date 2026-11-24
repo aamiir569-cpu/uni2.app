@@ -1,13 +1,15 @@
 import "./App.css";
 import { useState } from "react";
-import StudentCard from "./components/StudentCard";
-import Header from "./components/header";
-import Navbar from "./components/navbar";
-import Footer from "./components/footer";
+import StudentCard from "./assets/components/StudentCard";
+import Header from "./assets/components/header";
+import Navbar from "./assets/components/navbar";
+import Footer from "./assets/components/footer";
+import StudentForm from "./assets/components/StudentForm";
 import emirImg from "./assets/emir.jpg";
 import chouligaImg from "./assets/chouliga.png";
 import aliImg from "./assets/3li.png";
-import StudentForm from "./components/StudentForm"; 
+
+const defaultImg = emirImg;
 
 function App() {
   const [etudiants, setEtudiants] = useState([
@@ -31,7 +33,7 @@ function App() {
       email: "chouliga@gmail.com",
       phone: "+216 23669906",
       adresse: "sfax",
-      filiere: "iot",
+      filiere: "IOT",
       anneeEtude: "2026/2027",
       image: chouligaImg,
     },
@@ -51,31 +53,22 @@ function App() {
 
   const [filtre, setFiltre] = useState("");
 
-  function ajouterEtudiant() {
-    const nouvelEtudiant = {
-      id: 2,
-      nom: "chouliga",
-      prenom: "chaw9i",
-      age: 33,
-      email: "chouliga@gmail.com",
-      phone: "+216 23669906",
-      adresse: "sfax",
-      filiere: "GLSI",
-      anneeEtude: "2026/2027",
-      image: chouligaImg,
+  function ajouterEtudiant(nouvelEtudiant) {
+    const etudiantAvecId = {
+      ...nouvelEtudiant,
+      id: Date.now(),
+      image: defaultImg,
     };
-    setEtudiants([...etudiants, nouvelEtudiant]);
+    setEtudiants((prev) => [...prev, etudiantAvecId]);
   }
 
   function supprimerEtudiant(id) {
-    setEtudiants(etudiants.filter((e) => e.id !== id));
+    setEtudiants((prev) => prev.filter((e) => e.id !== id));
   }
 
   function modifierPrenom(id, nouveauPrenom) {
-    setEtudiants(
-      etudiants.map((e) =>
-        e.id === id ? { ...e, prenom: nouveauPrenom } : e
-      )
+    setEtudiants((prev) =>
+      prev.map((e) => (e.id === id ? { ...e, prenom: nouveauPrenom } : e))
     );
   }
 
@@ -87,21 +80,19 @@ function App() {
     <div className="App">
       <Header />
       <Navbar />
-       
-      <StudentForm />
-    
+
+      <StudentForm onAjouterEtudiant={ajouterEtudiant} />
 
       <main>
         <h2 className="titre-page">Liste des étudiants</h2>
 
-        <div className="actions">
+        <div className="filtre">
           <input
             type="text"
             value={filtre}
             onChange={(ev) => setFiltre(ev.target.value)}
             placeholder="Filtrer par filière"
           />
-          <button onClick={ajouterEtudiant}>Ajouter un étudiant</button>
         </div>
 
         <div className="container">
