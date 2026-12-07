@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { useStudentContext } from "../../context/StudentContext";
 
 function StudentCard(props) {
   const [coordonneesVisibles, setCoordonneesVisibles] = useState(false);
+  const { modifierPrenom, supprimerEtudiant } = useStudentContext();
 
   function basculerCoordonnees() {
     setCoordonneesVisibles(!coordonneesVisibles);
@@ -10,7 +13,7 @@ function StudentCard(props) {
   function demanderPrenom() {
     const nouveau = prompt("Nouveau prénom :", props.prenom);
     if (nouveau && nouveau.trim()) {
-      props.onModifier(props.id, nouveau.trim());
+      modifierPrenom(props.id, nouveau.trim());
     }
   }
 
@@ -37,8 +40,9 @@ function StudentCard(props) {
         {coordonneesVisibles ? "Masquer les coordonnées" : "Afficher les coordonnées"}
       </button>
       <button onClick={demanderPrenom}>Modifier</button>
-      <button onClick={() => props.onSupprimer(props.id)}>Supprimer</button>
+      <button onClick={() => supprimerEtudiant(props.id)}>Supprimer</button>
 
+      <Link className="btn" to={`/etudiants/${props.id}`}>Détails</Link>
       <a className="btn" href={`mailto:${props.email}`}>Contacter</a>
     </div>
   );

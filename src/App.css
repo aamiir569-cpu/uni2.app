@@ -65,3 +65,52 @@ body {
   border-radius: 8px;
 }
 .btn:hover { background: #2f6fc4; }
+
+.page-content {
+  flex: 1;
+  width: 100%;
+  padding: 32px 16px;
+}
+
+.page-content > h2 {
+  margin-bottom: 16px;
+}
+
+.home-page,
+.contact-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.filtre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filtre input {
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.student-detail {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.student-detail p {
+  margin: 10px 0;
+}
+
+.student-detail .btn {
+  margin-top: 20px;
+}

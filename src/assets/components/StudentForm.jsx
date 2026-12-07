@@ -109,7 +109,7 @@ function StudentForm({ onAjouterEtudiant }) {
         <div className="actions full">
           <button type="submit">Envoyer</button>
           
-        
+      
         </div>
       </form>
     </div>
